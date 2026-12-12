@@ -4,12 +4,6 @@ TapeDAW is a Windows x64 virtual eight-track cassette recorder. Record in stereo
 
 [Download the Windows x64 release](https://github.com/tinmadetongs/tapedaw/releases)
 
-## What changed in 1.5.0
-
-- **MIDI Preferences** adds device selection and saved MIDI Learn for transport, mixer, EQ, varispeed, and FX rack controls.
-- Track and master **MUTE** buttons control the audible mix while preserving fader settings and recorded audio.
-- VST3 hosting was removed. Route audio from an external instrument or app to a LINE input.
-
 ## Launch on Windows
 
 1. Extract the entire ZIP to a folder and run TapeDAW.exe.
@@ -30,7 +24,7 @@ Projects are .tapedaw folders. Keep Project.xml and the Audio folder together wh
 
 ## Build and run on Windows x64
 
-1. Extract the ZIP so that `C:\Development\TapeDAW\CMakeLists.txt` exists. If you are updating from an older release ZIP, extract into a fresh folder so you build the 1.5.0 source tree.
+1. Extract the ZIP so that `C:\Development\TapeDAW\CMakeLists.txt` exists. You can also extract to a separate folder to keep the first revision. No old source files need to be removed.
 2. Use Visual Studio Community with **Desktop development with C++**, MSVC x64 and a Windows SDK. Put CMake 3.22 or newer and Git on PATH. Use a CMake version that supports your installed Visual Studio generator.
 3. Open Developer PowerShell for Visual Studio and run the following. The first configuration fetches JUCE 8.0.12 from its official Git repository at the pinned commit.
 
@@ -104,17 +98,6 @@ For clean playback, turn both Depth controls, Hiss Lvl and Frq Roll-off to zero.
 
 Open **MIDI PREFERENCES**, select an input, then choose a control and click **Learn**. Use absolute CCs for faders and knobs, or notes and momentary CCs for buttons and switches. Bindings are remembered across sessions. With PerformanceSampler 0.8.0 and two virtual MIDI ports, a Launchpad X can switch between the sampler and TapeDAW with **Custom** and **Capture MIDI**.
 
-### Share a Launchpad X with PerformanceSampler
-
-Use **PerformanceSampler 0.8.0** to switch between its sampler page (**Custom**) and TapeDAW (**Capture MIDI**). PerformanceSampler opens the physical Launchpad MIDI input and output. Create two loopMIDI ports and select these endpoints.
-
-| Virtual port | PerformanceSampler | TapeDAW MIDI Preferences |
-| --- | --- | --- |
-| TapeDAW Controls | TapeDAW controls out | Input |
-| TapeDAW LEDs | TapeDAW LEDs in | Output |
-
-Enable **Launchpad X** in PerformanceSampler and **Launchpad bridge (channel 16)** in TapeDAW. The TapeDAW page exposes all six transport controls, eight mutes, eight arms, and the **LINE → TAP → RMX** source cycle. The lower grid controls track faders, and the right edge handles master level, master mute, return to zero, and varispeed reset. LEDs follow the active page. Sampler memory confirm and cancel are now the top two right-edge buttons.
-
 See the [MIDI setup guide](Docs/MIDI.md) for port assignments, the full Launchpad layout and LED meanings.
 
 ## Optional ASIO build
@@ -153,4 +136,3 @@ The original Windows working cassette at `%LOCALAPPDATA%\TapeDAW\WorkingCassette
 TapeDAW source and artwork are available under the GNU Affero General Public License, version 3. See [LICENSE](LICENSE). JUCE and other third-party components remain subject to their own license terms.
 
 Jack Minor designed and tested TapeDAW and created most of its GUI artwork. OpenAI Codex implemented the code and assisted with parts of the interface.
-[README.md](https://github.com/user-attachments/files/36257116/README.md)

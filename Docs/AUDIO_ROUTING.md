@@ -1,0 +1,13 @@
+# Audio routing
+
+The **Device** tab in AUDIO PREF selects the backend, physical input and stereo output, enabled channels, sample rate and buffer size. Use WASAPI or enable ASIO at build time with the instructions in the README.
+
+On **Track Inputs**, assign a physical device channel to the left and right of each LINE track. The channels can be nonadjacent. Choose **Mono (duplicate left)** on the right to use one input and **Disconnected** on the left for an unused track. The initial Auto route uses the first two enabled inputs, or the first input on both sides when only one is enabled. With an explicitly selected left input outside the default pair's first slot, Auto on the right duplicates the selected left input.
+
+TapeDAW remembers the selected device settings and track assignments in `AudioPreferences.xml` under the TapeDAW user data folder, alongside the working cassette directory. Switching to a different input device disconnects the existing routes. Reassign them in Track Inputs. Disabling a required physical channel leaves the saved assignment visible so it can work again when that channel is re-enabled.
+
+Armed LINE tracks monitor their assigned input through TRIM, preamp, EQ, PAN and their independent record faders, including while tape is stopped or held. Unarmed LINE tracks are silent at the master. REC rejects the whole request if any armed track has a disconnected or unavailable source. A required input lost during capture aborts the take, preserving previously committed audio.
+
+TAP and RMX play their own stored stereo audio through their playback faders. During REC, the destination tracks stay off the playback bus and unarmed tape tracks can continue to play. When recording, unarmed RMX tracks also feed a dedicated stereo bounce bus through EQ, PAN and their playback faders. Arm one TAP track to receive that bus through its own record fader. Ordinary TAP playback, live LINE signals and the master fader stay outside the bounce path. The armed TAP track is excluded from playback during the take. REC rejects multiple armed TAP tracks, any armed RMX track, and bounce sources with no recorded frames at or after the starting position. A bounce needs a working audio output. A physical input is required only for simultaneous LINE recording. Hosted instruments and effects returns will become additional LINE sources in later milestones.
+
+The channel and master faders use a squared gain curve with unity at the default fader position. Each channel meter follows its active recording or playback signal. The stereo master meter follows the summed signal after the master fader.

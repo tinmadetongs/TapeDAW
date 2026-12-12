@@ -1,0 +1,47 @@
+1. TRIM knob 
+In more modern terms, this is a gain control for the input connected. Like the 488, saturation into drums, bass, etc, should not be contained to just pushing the mixer input into clipping (though that will add it's own kind of analog-style clipping in this case), it will emulate tape saturation (AFTER the recording is finished on a track, not as a master or insert FX) in a fairly authentic yet not-too-hard-to-code way. It's up to you on how we implement tape saturation properly.
+
+2. Switch between LINE, TAPE, and RMX.
+A user should be able to "bounce" several cassette tape tracks to one  by routing  the desired tracks as "RMX", then setting the desired track where the bounce will go to TAPE. Implement this however is most efficient yet authentic, but make sure that bounces are stereo just like the 488, do not rely on Fostex-style "mono mix" panning methods as they will turn the signal mono. LINE will be able to take audio from your selected audio input, ASIO or possibly directly from your sound card or (later on when i have one) audio interface. I'm also looking towards implementing VST3 plugin usage; in that case the VST3's output would go straight to the virtual mixer and ignore the line input.
+
+3. EQ (7-BAND GRAPHIC) button
+This will be implemented as a pop-out menu inside the app. The EQ bands will be modelled exactly after that of the RadioShack mixers of the 80s and 90s, though this will not add any additional mixing capabilities, just the EQ. All bands will be at +/- 12db, ~1.3 octave Q.
+Band 1: 60hz
+Band 2:  150hz
+Band 3: 400hz
+Band 4: 1khz
+Band 5: 2.4khz
+Band 6: 6khz
+Band 7: 15khz
+
+4. FX 1/FX 2 Return Knobs
+Inside the tape DAW, i want 3 built in simple effects that model those of vintage 90s rackmount multieffects units like the Zoom 1202 or the Alesis MIDIVerb series.
+The FX1/2 knobs give control over the amount of dry signal sent to what would be the physical FX modules, and AUX returns have to be hooked up virtually by the user into one of the virtual inputs of the tape recorder. Effects are explained more in detail later in this prompt.
+
+5. Panning (just labelled as PAN on the DAW)
+Pretty self explanatory, turning it all the way down pans all the way to the left, turning all the way up pans all the way to the right, and everything in the middle.
+
+6. Volume faders for each of the 8 channels
+Again, self explanatory. During playback without any tracks armed, they control the playback level of each track. When a track is armed for recording, the fader under it will turn into a input level fader for the input corresponding to that channel (More about input routings later in this prompt).
+
+INPUT/TRACK ROUTING:
+8 line inputs, or 8 VST3 plugins, or mixed between the two. Input 1 goes to Channel 1, Input 2 to Channel 2, and the same the whole way through up until the Master channel.
+
+EFFECTS:
+Effect A is a hall reverb with minorly adjustable time, size, and "quality". When "quality" is turned all the way up, it will be just like a normal reverb effect in any other DAW. When "quality" is midway, it will be like a mid-end 16-bit reverb processor like from Alesis, with a slightly lower sample rate than 44.1khz and more rolled off high frequencies. When "quality" is turned all the way down, it will be emulating a cheap 90s multieffects unit not too far from a Zoom 1202 or similar. A slightly lower sample rate than the medium setting, and a bit depth around 12 bits, with even more high end rolloff, for a dark and subtlely gritty sound. "Quality" should be able to be smoothly swept as a knob without any majorly noticeable stepping or artifacts.
+Effect B is a single-BBD-style echo/delay, strictly locked to mono. Settings include "quality", much like the one from Effect A, but in a different way; it controls a heavy lowpass filter while the knob sweeps, and as the quality gets to the lower end, sample rate degradation of some sort. After that, "time", controlling the delay time, with a range of around 60ms (super short slapback) to 250ms (pretty long). When the "time" knob is swept, it should produce a pitch modulation that follows your movement of the knob, just like the original bucket brigade delays.
+Effect C is a chorus/flanger, with its default setting acting as a chorus, and easily turned into a flanger effect with a "Feedback" knob. Other controls will include width (default to 0%, mono, so make sure it still sounds like a chorus at mono mode), depth, and delay.
+To access the effect settings, the user will press a button around the top that says "VIEW EFFECTS" or something like that, showing the 3 different effects processors (A, B, and C) each with a simple design modelled after those multieffects processors its sound is directly inspired by.
+
+TRANSPORT SECTION:
+This will be standard tape transport controls for the whole DAW, with Pause, Stop, Rewind, Fast Forward, Play, and Record in that order, left to right. Above the transport controls will be a "Varispeed" knob which allows you to change the motor speed of the entire machine by a pitch percentage of 15%, which equals to roughly +/- 3 semitones, with the middle position being the normal speed. This could be used for creative pitch effects; for example, recording vocals at the lowest speed position than playing it back at normal speed will pitch them up by 3 semitones, giving them a "chipmunk" sort of voice sound. Since this is analog varispeed we're emulating, it is strictly speed+pitch together, with no special time stretching or pitch shifting algorithms like modern DAWs would have.
+
+PROJECT SETTINGS:
+Above the tape transport controls, varispeed knob, and stylized text label of the DAW's working name, there will be a cassette door graphic with a virtual tape inside that spins in a fashion completely accurate to that of an actual cassette recorder, complete with the reels speeding up or slowing down depending on the varispeed chosen. 
+Clicking on this cassette gives you the option to save the full project (all audio tracks and their current knob/fader/routing settings), save 8 stems from the project in .FLAC format (the stems will cut off at the point where all audio has stopped and nothing else has been recorded after that point, this is to avoid super long files that make it very inconvienent to mix the stems in a separate DAW), or export master mix (this is assuming the user has already mixed down the final bounce completely inside the tape DAW), also in FLAC quality.
+
+TAPE EMULATION:
+Do this part however you please, but it should include controls over Wow, Flutter, Hiss, and Frequency Roll-off at least. When these effects are enabled, they will be on only when tape is playing back, they will NOT be applied to the general master mix.
+
+About the GUI:
+I am planning on making the GUI concept art, ideally in a file type that ChatGPT can easily scan for specific positionings and sizes. My editing program of choice is Paint.NET. Before you make the full prompt to start off the new ChatGPT Work session, i want your guidance on how exactly i can make a mockup of the GUI itself, using all my own assets, then upload that file to the ChatGPT Work session so it can get the GUI of the plugin as close to my original concept as possible. Keep in mind, the GUI will have not just the main tape page, but the FX settings page as well, and if anything else ends up needing pages along the way, i will make those GUI concepts too.
